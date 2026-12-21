@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Chueca · Pizzería en Santa Tere, Guadalajara</title>
+<meta name="description" content="Pizzería donde ninguna pizza sale redonda. Estira tu propia masa: entre más chueca, más descuento. Sitio de demostración de un negocio ficticio.">
+<meta name="theme-color" content="#ffb0c6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La Chueca: ninguna nos sale redonda">
+<meta property="og:description" content="Estira tu propia masa. Entre más chueca, más descuento.">
+<meta property="og:image" content="https://juanpablobar.github.io/la-chueca/img/portada.png">
+<meta property="og:url" content="https://juanpablobar.github.io/la-chueca/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Familjen+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#menu">Saltar al menú</a>
+
+<header class="nav">
+  <a class="logo" href="#hero">La Chueca</a>
+  <nav aria-label="Principal">
+    <a href="#menu">Menú</a><a href="#tuya">Haz la tuya</a><a href="#cocina">La cocina</a><a href="#planes">Planes</a><a href="#local">El local</a>
+  </nav>
+  <button type="button" id="open-cart" class="cart">Pedido <span id="count">0</span></button>
+</header>
+
+<main>
+<section id="hero" class="hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-t">
+    <h1 data-chueco>Ninguna nos sale redonda</h1>
+    <p>Pizza de masa madre estirada a mano en Santa Tere, Guadalajara. Jálale la orilla a esta: entre más chueca quede, más te descontamos.</p>
+    <div class="acts"><a class="btn big" href="#tuya">Pedir esta forma</a><a class="btn big line" href="#menu">Ver el menú</a></div>
+  </div>
+  <div id="hero-slot"></div>
+  <div class="meter" role="group" aria-label="Medidor de chuequez">
+    <div class="meter-n"><span>Chuequez</span><strong data-score>0%</strong></div>
+    <div class="bar"><i data-bar></i></div>
+    <p><span data-verdict></span>: <b><span data-off>0%</span> de descuento</b></p>
+    <div class="mini"><button type="button" data-random>Enchuécala por mí</button><button type="button" data-round>Hazla redonda</button></div>
+  </div>
+</section>
+
+<section id="menu" class="menu">
+  <svg class="edge" aria-hidden="true"></svg>
+  <div class="head">
+    <h2 data-chueco>Se piden por su silueta</h2>
+    <div><p>Ocho recetas, ocho formas. Todas rinden para dos personas y las cortamos con tijeras.</p>
+    <label class="check"><input type="checkbox" id="veg"> Sólo sin carne</label></div>
+  </div>
+  <ul id="pizzas"></ul>
+</section>
+
+<section id="tuya" class="tuya">
+  <svg class="edge drip" aria-hidden="true"></svg>
+  <div class="tuya-g">
+    <div id="own"><canvas id="own-canvas" aria-hidden="true"></canvas></div>
+    <div class="form">
+      <h2 data-chueco>Haz la tuya</h2>
+      <p>Es la misma masa de arriba, con la forma que le dejaste. Síguele jalando si quieres.</p>
+      <fieldset id="bases"><legend>Base</legend>
+        <label><input type="radio" name="base" value="roja" checked><span>Roja</span></label>
+        <label><input type="radio" name="base" value="blanca"><span>Blanca</span></label>
+        <label><input type="radio" name="base" value="mole"><span>Mole</span></label>
+      </fieldset>
+      <fieldset><legend>Ingredientes, $22 cada uno</legend><div id="tops"></div></fieldset>
+      <div class="mini"><button type="button" data-random>Otra forma</button><button type="button" data-round>Hazla redonda</button></div>
+      <div class="pay"><div><strong id="own-price">$0</strong><span>con <span data-off>0%</span> por <span data-score>0%</span> de chuequez</span></div>
+      <button type="button" id="add-own" class="btn big">Agregar la mía</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="cocina" class="cocina">
+  <svg class="edge" aria-hidden="true"></svg>
+  <div class="head"><h2 data-chueco>Tres cosas que no entran a la cocina</h2></div>
+  <div class="ban">
+    <article>
+      <svg viewBox="0 0 240 240" role="img" aria-label="Un compás de dibujo tachado">
+        <path d="M120 58 62 210" stroke="#3a0a12" stroke-width="20" stroke-linecap="round"/><path d="M120 58 178 196" stroke="#3a0a12" stroke-width="20" stroke-linecap="round"/>
+        <path d="M118 60 64 202" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="m62 206-8 26 18-20z" fill="#3a0a12"/>
+        <path d="m166 172 22-9 20 48-10 18-14-10z" fill="#ffc52e"/><path d="m184 219 14 10 5-9z" fill="#3a0a12"/>
+        <path d="M86 146q34 16 66-3" stroke="#3a0a12" stroke-width="8" fill="none"/>
+        <rect x="109" y="14" width="22" height="34" rx="8" fill="#e3291c"/><circle cx="120" cy="58" r="22" fill="#e3291c"/><circle cx="114" cy="52" r="8" fill="#ff8d7a"/>
+        <path class="x" d="M28 40q90 70 186 158"/>
+      </svg>
+      <h3>El compás</h3><p>La forma la decide la masa después de 48 horas de fermentar en frío. Nosotros nomás le ayudamos.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 240 240" role="img" aria-label="Un rodillo de madera tachado">
+        <g transform="rotate(-38 120 120)"><rect x="2" y="108" width="236" height="24" rx="12" fill="#e3291c"/><rect x="2" y="108" width="236" height="9" rx="4.5" fill="#ff8d7a"/>
+        <rect x="44" y="82" width="152" height="76" rx="16" fill="#c97a30"/><path d="M44 98a16 16 0 0 1 16-16h120a16 16 0 0 1 16 16v24H44z" fill="#f0ae58"/><rect x="58" y="92" width="100" height="9" rx="4.5" fill="#ffdc9b"/></g>
+        <path class="x" d="M30 44q86 62 182 150"/>
+      </svg>
+      <h3>El rodillo</h3><p>Aplasta las burbujas. Aquí se estira con los nudillos, y por eso la orilla queda alta y con ampollas.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 240 240" role="img" aria-label="Un cortador de pizza tachado">
+        <path d="m136 104 74-74" stroke="#3a0a12" stroke-width="30" stroke-linecap="round"/><path d="m160 74 46-46" stroke="#ffc52e" stroke-width="18" stroke-linecap="round"/>
+        <circle cx="96" cy="146" r="76" fill="#c98fa1"/><circle cx="92" cy="141" r="70" fill="#fff"/><path d="M40 110a62 62 0 0 1 62-30" stroke="#ffd9e3" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <circle cx="96" cy="146" r="18" fill="#e3291c"/><circle cx="92" cy="141" r="6" fill="#ff8d7a"/>
+        <path class="x" d="M22 58q94 58 196 142"/>
+      </svg>
+      <h3>El cortador</h3><p>Las rebanadas triangulares no le quedan a un calcetín. Cada mesa recibe tijeras y corta como quiera.</p>
+    </article>
+  </div>
+  <dl class="facts"><div><dt>430 °C</dt><dd>en el horno de leña de encino</dd></div><div><dt>90 s</dt><dd>de cocción por pizza</dd></div><div><dt>48 h</dt><dd>de fermentación en frío</dd></div><div><dt>0</dt><dd>pizzas redondas servidas</dd></div></dl>
+</section>
+
+<section id="planes" class="planes">
+  <svg class="edge" aria-hidden="true"></svg>
+  <div class="head"><h2 data-chueco>Cuatro formas de venir</h2></div>
+  <ul>
+    <li><h3>A la mesa</h3><p>Sin reservación. Llegas, te sientas donde cojee menos y pides por silueta.</p><b>42 lugares</b></li>
+    <li><h3>Para llevar</h3><p>La caja también es chueca: la doblamos a la medida de tu pizza.</p><b>Lista en unos 25 min</b></li>
+    <li><h3>Taller de masa</h3><p>Dos horas para amasar, estirar y regarla. Te llevas lo que salga y un frasco de masa madre.</p><b>Jueves 19:00, $420</b></li>
+    <li><h3>Horno con ruedas</h3><p>Estacionamos el horno en tu fiesta y cada invitado estira la suya.</p><b>Desde 30 personas, $210 c/u</b></li>
+  </ul>
+</section>
+
+<section id="local" class="local">
+  <svg class="edge" aria-hidden="true"></svg>
+  <div class="local-g">
+    <svg class="fachada" viewBox="0 0 680 600" role="img" aria-label="Ilustración nocturna del local: una casa rosa inclinada entre dos edificios derechos, con el horno encendido">
+      <circle cx="560" cy="92" r="46" fill="#ffd3df"/><circle cx="546" cy="80" r="9" fill="#f7b4c6"/><circle cx="574" cy="106" r="13" fill="#f7b4c6"/>
+      <g fill="#5e1624"><path d="M0 210h170v330H0z"/><path d="M520 180h160v360H520z"/></g><g fill="#4c101c"><path d="M130 210h40v330h-40z"/><path d="M520 180h34v360h-34z"/></g>
+      <g fill="#8a2a3c"><path d="M24 250h34v50H24zM80 250h34v50H80zM24 336h34v50H24zM80 420h34v50H80zM580 220h34v50h-34zM634 220h34v50h-34zM580 396h34v50h-34z"/></g><g fill="#ffc52e"><path d="M80 336h34v50H80zM634 308h34v50h-34z"/></g>
+      <g transform="translate(74 0) skewX(-7) translate(14 0)">
+        <path d="M430 50h34v70h-34z" fill="#c4204a"/><path d="M424 40h46v16h-46z" fill="#ffb0c6"/>
+        <path d="M170 120h350v424H170z" fill="#ff8fb0"/><path d="M476 120h44v424h-44z" fill="#e06489"/><path d="M158 100h374v28H158z" fill="#ffd3df"/>
+        <g><path d="M200 156h74v92h-74zM304 156h74v92h-74zM402 156h62v92h-62z" fill="#3a0a12"/><path d="M206 162h62v80h-62zM310 162h62v80h-62z" fill="#ffc52e"/><path d="M408 162h50v80h-50z" fill="#8a2a3c"/>
+        <path d="M206 200h62M237 162v80M310 200h62M341 162v80M408 200h50M433 162v80" stroke="#3a0a12" stroke-width="5"/><path d="M194 248h86v10h-86zM298 248h86v10h-86zM396 248h74v10h-74z" fill="#ffd3df"/>
+        <path d="M330 242q-2-34 14-38 18 2 16 38z" fill="#3a0a12"/><circle cx="345" cy="196" r="11" fill="#3a0a12"/></g>
+        <path d="M196 372h150v112H196z" fill="#3a0a12"/><path d="M203 379h136v98H203z" fill="#ffc52e"/><path d="M226 477v-38a42 42 0 0 1 84 0v38z" fill="#a8321c"/><path d="M240 477v-34a28 28 0 0 1 56 0v34z" fill="#3a0a12"/><path d="M248 477q-4-22 12-36 2 12 10 8 4-10 2-18 20 18 14 46z" fill="#ff7a2e"/><path d="M260 477q-2-14 8-20 10 8 8 20z" fill="#ffe27a"/>
+        <path d="M378 372h92v172h-92z" fill="#3a0a12"/><path d="M385 379h78v165h-78z" fill="#e3291c"/><path d="M396 392h56v64h-56z" fill="#ffe27a"/><circle cx="452" cy="484" r="6" fill="#ffc52e"/>
+        <path d="M180 330h300l16 40H164z" fill="#fff"/><path d="M180 330h42l-8 40h-50zM264 330h42l-2 40h-46zM348 330h42l6 40h-46zM432 330h48l16 40h-50z" fill="#e3291c"/>
+        <path d="M164 370q23 24 46 0 23 24 47 0 23 24 47 0 23 24 47 0 23 24 47 0 23 24 49 0 23 24 49 0z" fill="#e3291c"/>
+        <g transform="rotate(4 330 296)"><path d="M206 268h250v50H206z" fill="#3a0a12"/><text x="331" y="307" text-anchor="middle" font-family="Bagel Fat One,sans-serif" font-size="38" fill="#ffc52e">La Chueca</text></g>
+      </g>
+      <path d="M0 540q90-14 190 0t210-2 280 0q120 14 260 0t260 4 700-4v62H0z" fill="#8a2a3c"/><path d="M0 566q120-14 260 0t420-4 520 2 560-2v38H0z" fill="#6d1c2c"/>
+      <path d="m190 548 200-4 70 44H130z" fill="#ffc52e" opacity=".28"/>
+      <g stroke="#ffb0c6" stroke-linecap="round" fill="none"><path d="M556 512l78 7" stroke-width="10"/><path d="M595 518l-3 50" stroke-width="7"/><path d="M572 578q20-22 42 0" stroke-width="7"/><path d="M578 508v-20" stroke="#8fc45a" stroke-width="12"/><path d="M578 486v-12" stroke="#8fc45a" stroke-width="5"/></g>
+    </svg>
+    <div class="info">
+      <h2 data-chueco>La casa que se ladea</h2>
+      <p class="addr">Callejón del Codo 8, Santa Tere<br>Guadalajara, Jalisco</p>
+      <p id="status" class="status"></p>
+      <dl id="hours"></dl>
+      <p>Teléfono: 33 5555 0148<br>Hay bomba para bicis, agua para perros y una rampa que sí está derecha.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <svg class="edge" aria-hidden="true"></svg>
+  <p class="giant" aria-hidden="true">La Chueca</p>
+  <div><p>La Chueca es un negocio ficticio. Dirección, teléfono, precios y pedidos son de muestra.</p><a href="#hero">Volver a la masa</a></div>
+</footer>
+
+<dialog id="pedido" aria-label="Tu pedido">
+  <div class="ticket">
+    <button type="button" id="close-cart" aria-label="Cerrar pedido">Cerrar</button>
+    <div id="open">
+      <h2>Tu pedido</h2>
+      <p id="empty">Todavía no hay nada en el horno. Agrega una pizza del menú o la que estiraste.</p>
+      <ul id="rows"></ul>
+      <p id="sum-row"><span>Total</span><strong id="sum"></strong></p>
+      <button type="button" id="send" class="btn big">Mandar al horno</button>
+      <small>Es una demostración: no se cobra ni se envía nada.</small>
+    </div>
+    <div id="done" hidden>
+      <h2 tabindex="-1">Ya está en el horno</h2>
+      <p>Folio <b id="folio"></b>. Pasarías por ella a las <b id="ready"></b>, si existiéramos.</p>
+      <small>Pedido de demostración. No se cobró ni se envió nada.</small>
+    </div>
+  </div>
+</dialog>
+
+<script src="js/pizza.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
